@@ -2741,6 +2741,9 @@
       <ol class=algorithm id="create-web-nfc-message"
           data-link-for="NDEFMessageSource">
         <li>
+          Let |sourceRecords| be the list « ».
+        </li>
+        <li>
           Switch on |source:NDEFMessageSource|'s type:
           <dl>
             <dt>{{DOMString}}</dt>
@@ -2751,10 +2754,7 @@
                   |recordType| set to "`text`" and |data| set to |source|.
                 </li>
                 <li>
-                  Let |records| be the list « |textRecord| ».
-                </li>
-                <li>
-                  Set |source|'s records to |records|.
+                  Set |sourceRecords| to the list « |textRecord| ».
                 </li>
               </ol>
             </dd>
@@ -2767,10 +2767,7 @@
                   |mediaType| set to "`application/octet-stream`".
                 </li>
                 <li>
-                  Let |records| be the list « |mimeRecord| ».
-                </li>
-                <li>
-                  Set |source|'s records to |records|.
+                  Set |sourceRecords| to the list « |mimeRecord| ».
                 </li>
               </ol>
             </dd>
@@ -2778,7 +2775,7 @@
             <dd>
               <ol>
                 <li>
-                  If |source|'s records [= list/is empty =], [= exception/throw =]
+                  If |source|'s {{NDEFMessageInit/records}} [= list/is empty =], [= exception/throw =]
                   a {{TypeError}}.
                 </li>
                 <li>
@@ -2794,6 +2791,9 @@
                     issue #620</a>.
                   </aside>
                 </li>
+                <li>
+                  Set |sourceRecords| to |source|'s {{NDEFMessageInit/records}}.
+                </li>
               </ol>
             </dd>
           </dl>
@@ -2804,7 +2804,7 @@
         </li>
         <li>
           [= list/For each =] |record:NDEFRecordInit| in the <a>list</a>
-          |source|'s records, run the following steps:
+          |sourceRecords|, run the following steps:
           <ol>
             <li>
               Let |ndef| be the result of running <a>create NDEF record</a>
