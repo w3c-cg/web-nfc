@@ -3056,22 +3056,18 @@
             of |data|.
           </li>
           <li>
-            <ol>
-              <li>
-                Set the |ndef|'s <a>TNF field</a> to `1` (
-                [=well-known type record=]).
-              </li>
-              <li>
-                Set the |ndef|'s <a>TYPE field</a> to "`T`" (`0x54`).
-              </li>
-              <li>
-                Set the |ndef|'s <a>PAYLOAD LENGTH field</a> to |length|.
-              </li>
-              <li>
-                If |length| > `0`, set the |ndef|'s <a>PAYLOAD field</a>
-                to |data|.
-              </li>
-            </ol>
+            Set the |ndef|'s <a>TNF field</a> to `1` (
+            [=well-known type record=]).
+          </li>
+          <li>
+            Set the |ndef|'s <a>TYPE field</a> to "`T`" (`0x54`).
+          </li>
+          <li>
+            Set the |ndef|'s <a>PAYLOAD LENGTH field</a> to |length|.
+          </li>
+          <li>
+            If |length| > `0`, set the |ndef|'s <a>PAYLOAD field</a>
+            to |data|.
           </li>
           <li>
             Return |ndef|.
