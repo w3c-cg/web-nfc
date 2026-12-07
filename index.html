@@ -1588,6 +1588,56 @@
       The <dfn>NDEFMessageInit</dfn> dictionary is used to initialize an
       <a>NDEF message</a>.
     </p>
+    <p>
+      The <dfn data-dfn-for="NDEFMessage">constructor()</dfn>
+      steps are:
+    </p>
+    <ol class=algorithm>
+      <li>
+        Let |records| be the result of running <a>create NDEFRecord objects</a>
+        given |messageInit:NDEFMessageInit|.
+      </li>
+      <li>
+        Set [=this=]'s {{NDEFMessage/records}} to |records|.
+      </li>
+    </ol>
+    <p>
+      To <dfn>create NDEFRecord objects</dfn> given
+      |messageInit:NDEFMessageInit|, run these steps:
+    </p>
+    <ol class=algorithm>
+      <li>
+        Let |output| be the result of running <a>create NDEF message</a>
+        given |messageInit|, `""`, and `0`.
+        <p class="note">
+          This throws if any record in |messageInit| is not valid, so the
+          constructor accepts exactly what {{NDEFReader/write()}} accepts.
+        </p>
+      </li>
+      <li>
+        Let |records| be an empty <a>list</a>.
+      </li>
+      <li>
+        [= list/For each =] |index| in the [= list/indices =] of
+        |messageInit|'s {{NDEFMessageInit/records}}:
+        <ol>
+          <li>
+            Let |record:NDEFRecord| be a [=new=] {{NDEFRecord}}.
+          </li>
+          <li>
+            Run <a>initialize an NDEFRecord</a> given |record|,
+            |messageInit|'s {{NDEFMessageInit/records}}[|index|], and
+            |output|[|index|].
+          </li>
+          <li>
+            [= list/Append =] |record| to |records|.
+          </li>
+        </ol>
+      </li>
+      <li>
+        Return |records|.
+      </li>
+    </ol>
   </section>
 
   <section data-dfn-for="NDEFRecord"> <h3>The <dfn>NDEFRecord</dfn> interface</h3>
@@ -1695,6 +1745,96 @@
       in the algorithmic steps which handle the data and described in the
       [[[#steps-receiving]]] and [[[#writing-content]]] sections.
     </p>
+    <p>
+      The <dfn data-dfn-for="NDEFRecord">constructor()</dfn>
+      steps are:
+    </p>
+    <ol class=algorithm>
+      <li>
+        Let |ndef| be the result of running <a>create NDEF record</a> given
+        |recordInit:NDEFRecordInit|, `""`, and `0`.
+        <p class="note">
+          This throws if |recordInit| is not valid. Since the context is
+          `""`, it also throws for a <a>local type</a>, which is only
+          valid as the payload of another record.
+        </p>
+      </li>
+      <li>
+        Run <a>initialize an NDEFRecord</a> given [=this=], |recordInit|,
+        and |ndef|.
+      </li>
+    </ol>
+    <p>
+      To <dfn>initialize an NDEFRecord</dfn> given |record:NDEFRecord|,
+      |recordInit:NDEFRecordInit|, and |ndef|, the <a>NDEF record</a> that
+      <a>create NDEF record</a> returned for |recordInit|, run these steps:
+    </p>
+    <ol class=algorithm>
+      <li>
+        Let |recordType:string| be |recordInit|'s
+        {{NDEFRecordInit/recordType}}.
+      </li>
+      <li>
+        Set |record|'s {{NDEFRecord/recordType}} to |recordType|.
+      </li>
+      <li>
+        Set |record|'s {{NDEFRecord/id}} to |recordInit|'s
+        {{NDEFRecordInit/id}} if it [= map/exists =], or else to null.
+      </li>
+      <li>
+        If |recordType| is "`mime`", set |record|'s
+        {{NDEFRecord/mediaType}} to the result of running
+        <a>ASCII decode</a> on |ndef|'s <a>TYPE field</a>. Otherwise set it
+        to null.
+      </li>
+      <li>
+        If |recordType| is "`text`":
+        <ol>
+          <li>
+            Set |record|'s {{NDEFRecord/encoding}} to |recordInit|'s
+            {{NDEFRecordInit/encoding}} if it [= map/exists =], or else to
+            "`utf-8`".
+          </li>
+          <li>
+            If |recordInit|'s {{NDEFRecordInit/lang}} [= map/exists =], set
+            |record|'s {{NDEFRecord/lang}} to it. Otherwise set it to the
+            [=document element=]'s <a data-cite="HTML#attr-lang">lang</a> attribute, or to "`en`" if
+            that is the empty string.
+          </li>
+        </ol>
+      </li>
+      <li>
+        Otherwise, set |record|'s {{NDEFRecord/encoding}} and
+        {{NDEFRecord/lang}} to null.
+      </li>
+      <li>
+        Let |bytes| be null.
+      </li>
+      <li>
+        If |recordType| is "`text`", "`url`" or "`absolute-url`" and
+        |recordInit|'s {{NDEFRecordInit/data}} is a {{DOMString}}, set
+        |bytes| to the result of running <a>UTF-8 encode</a> on it.
+      </li>
+      <li>
+        Otherwise, if |recordInit|'s {{NDEFRecordInit/data}} is a
+        {{BufferSource}}, set |bytes| to a copy of the bytes it holds.
+      </li>
+      <li>
+        Otherwise, if |recordType| is not "`empty`", set |bytes| to |ndef|'s
+        <a>PAYLOAD field</a>, or to an empty <a>byte sequence</a> if it is
+        not present.
+        <p class="note">
+          This is the case where |recordInit|'s {{NDEFRecordInit/data}} is
+          an {{NDEFMessageInit}}: |bytes| are then the encoded
+          <a>NDEF message</a>, which {{NDEFRecord/toRecords()}} parses.
+        </p>
+      </li>
+      <li>
+        If |bytes| is null, set |record|'s {{NDEFRecord/data}} to null.
+        Otherwise set it to a new {{DataView}} over a new {{ArrayBuffer}}
+        that holds |bytes|.
+      </li>
+    </ol>
     <p>
       To <dfn>convert NDEFRecord.data bytes</dfn>
       given a |record:NDEFRecord|, run these steps:
@@ -2043,6 +2183,31 @@
     If <dfn>serialNumber</dfn> is not present or is null,
     empty string will be used to init the event.
   </p>
+  <p>
+    The <dfn data-dfn-for="NDEFReader">constructor()</dfn> steps are to do
+    nothing. The internal slots of the new object have the initial values
+    given below.
+  </p>
+  <p>
+    The <a data-cite="DOM#concept-event-constructor-ext">event constructing
+    steps</a> for {{NDEFReadingEvent}}, given |event| and
+    |eventInitDict:NDEFReadingEventInit|, are:
+  </p>
+  <ol class=algorithm>
+    <li>
+      Set |event|'s {{NDEFReadingEvent/serialNumber}} to |eventInitDict|'s
+      {{NDEFReadingEventInit/serialNumber}}, or to the empty string if that
+      is null.
+    </li>
+    <li>
+      Let |records| be the result of running <a>create NDEFRecord objects</a>
+      given |eventInitDict|'s {{NDEFReadingEventInit/message}}.
+    </li>
+    <li>
+      Set |event|'s {{NDEFReadingEvent/message}} to a [=new=]
+      {{NDEFMessage}} whose {{NDEFMessage/records}} are |records|.
+    </li>
+  </ol>
   <p class="note">
     Though most tags will have a stable unique identifier (UID), not all
     have one and some tags even create a random number on each read.
