@@ -2570,23 +2570,27 @@
       run these steps:
       <ol class=algorithm id="create-web-nfc-message"
           data-link-for="NDEFMessageSource">
-        <li>Switch on |source:NDEFMessageSource|'s type:
+        <li>
+          Switch on |source:NDEFMessageSource|'s type:
           <dl>
             <dt>{{DOMString}}</dt>
-            <ul>
-              <li>
-                Let |textRecord| be an <a>NDEFRecord</a> initialized with its
-                |recordType| set to "`text`" and |data| set to |source|.
-              </li>
-              <li>
-                Let |records| be the list « |textRecord| ».
-              </li>
-              <li>
-                Set |source|'s records to |records|.
-              </li>
-            </ul>
+            <dd>
+              <ol>
+                <li>
+                  Let |textRecord| be an <a>NDEFRecord</a> initialized with its
+                  |recordType| set to "`text`" and |data| set to |source|.
+                </li>
+                <li>
+                  Let |records| be the list « |textRecord| ».
+                </li>
+                <li>
+                  Set |source|'s records to |records|.
+                </li>
+              </ol>
+            </dd>
             <dt>{{BufferSource}}</dt>
-            <ul>
+            <dd>
+              <ol>
                 <li>
                   Let |mimeRecord| be an <a>NDEFRecord</a> initialized with its
                   |recordType| set to "`mime`", |data| set to |source|, and
@@ -2598,33 +2602,30 @@
                 <li>
                   Set |source|'s records to |records|.
                 </li>
-            </ul>
+              </ol>
+            </dd>
             <dt>{{NDEFMessageInit}}</dt>
-            <ul>
-              <li>
-                If |source|'s records [= list/is empty =], [= exception/throw =]
-                a {{TypeError}}.
-              </li>
-              <li>
-                Increment |recordsDepth| by one.
-              </li>
-              <li>
-                If |recordsDepth| > `32`, [= exception/throw =] a {{TypeError}}.
-                <aside class="note">
-                  For practical purposes there is only so much room for storing
-                  an NDEF message and so, this specification sets a limit on
-                  the depth of nested messages which developers are unlikely to
-                  hit. See <a href="https://github.com/w3c/web-nfc/issues/620">
-                  issue #620</a>.
-                </aside>
-              </li>
-            </ul>
-            <dt>unmatched type</dt>
-            <ul>
-              <li>
-                [= exception/throw =] a {{TypeError}}.
-              </li>
-            </ul>
+            <dd>
+              <ol>
+                <li>
+                  If |source|'s records [= list/is empty =], [= exception/throw =]
+                  a {{TypeError}}.
+                </li>
+                <li>
+                  Increment |recordsDepth| by one.
+                </li>
+                <li>
+                  If |recordsDepth| > `32`, [= exception/throw =] a {{TypeError}}.
+                  <aside class="note">
+                    For practical purposes there is only so much room for storing
+                    an NDEF message and so, this specification sets a limit on
+                    the depth of nested messages which developers are unlikely to
+                    hit. See <a href="https://github.com/w3c/web-nfc/issues/620">
+                    issue #620</a>.
+                  </aside>
+                </li>
+              </ol>
+            </dd>
           </dl>
         </li>
         <li>
@@ -2718,77 +2719,74 @@
             </ul>
           </li>
           <li>
-            Switching on |record|'s <a>recordType</a>, invoke the algorithm
-            specified below with |record|, |ndef|, |context| and |recordsDepth|
-            and return the result.
+            Switch on |record|'s <a>recordType</a>:
             <dl>
               <dt>"`empty`"</dt>
-              <ul>
-                <li>
-                  <a>map empty record to NDEF</a>.
-                </li>
-              </ul>
+              <dd>
+                Return the result of running <a>map empty record to NDEF</a>
+                given |record| and |ndef|.
+              </dd>
               <dt>"`text`"</dt>
-              <ul>
-                <li>
-                  <a>map text to NDEF</a>.
-                </li>
-              </ul>
+              <dd>
+                Return the result of running <a>map text to NDEF</a>
+                given |record| and |ndef|.
+              </dd>
               <dt>"`url`"</dt>
-              <ul>
-                <li>
-                  <a>map a URL to NDEF</a>.
-                </li>
-              </ul>
+              <dd>
+                Return the result of running <a>map a URL to NDEF</a>
+                given |record| and |ndef|.
+              </dd>
               <dt>"`mime`"</dt>
-              <ul>
-                <li>
-                  <a>map binary data to NDEF</a>.
-                </li>
-              </ul>
+              <dd>
+                Return the result of running <a>map binary data to NDEF</a>
+                given |record| and |ndef|.
+              </dd>
               <dt>"`smart-poster`"</dt>
-              <ul>
-                <li>
-                  <a>map smart poster to NDEF</a>.
-                </li>
-              </ul>
+              <dd>
+                Return the result of running <a>map smart poster to NDEF</a>
+                given |record|, |ndef|, and |recordsDepth|.
+              </dd>
               <dt>"`absolute-url`"</dt>
-              <ul>
-                <li>
-                  <a>map absolute-URL to NDEF</a>.
-                </li>
-              </ul>
+              <dd>
+                Return the result of running <a>map absolute-URL to NDEF</a>
+                given |record|, |ndef|, and |context|.
+              </dd>
+              <dt>Otherwise</dt>
+              <dd>
+                <ol>
+                  <li>
+                    If |record|'s <a>recordType</a> starts with a colon
+                    `U+003A` (`:`):
+                    <ol>
+                      <li>
+                        If |context| is `""` (i.e. |record| is not a payload
+                        to another <a>NDEF record</a>), [= exception/throw =]
+                        a {{TypeError}}.
+                      </li>
+                      <li>
+                        If running the <a>validate local type</a> steps on
+                        |record|'s <a>recordType</a> returns false,
+                        [= exception/throw =] a {{TypeError}}.
+                      </li>
+                      <li>
+                        Return the result of running
+                        <a>map local type to NDEF</a> given |record|, |ndef|,
+                        |context|, and |recordsDepth|.
+                      </li>
+                    </ol>
+                  </li>
+                  <li>
+                    If running <a>validate external type</a> on |record|'s
+                    <a>recordType</a> returns true, return the result of running
+                    <a>map external data to NDEF</a> given |record|, |ndef|,
+                    |context|, and |recordsDepth|.
+                  </li>
+                  <li>
+                    Otherwise, [= exception/throw =] a {{TypeError}}.
+                  </li>
+                </ol>
+              </dd>
             </dl>
-          </li>
-          <li>
-            If |record|'s <a>recordType</a> starts with a colon `U+003A` (`:`):
-            <ul>
-              <li>
-                If |context| is `""` (i.e. |record| is not a payload to another
-                <a>NDEF record</a>), [= exception/throw =] a {{TypeError}} and
-                abort these steps.
-              </li>
-              <li>
-                If running the <a>validate local type</a> steps on |record|'s
-                <a>recordType</a> returns false, [= exception/throw =] a
-                {{TypeError}} and abort these steps.
-              </li>
-              <li>
-                Return the result of running
-                <a>map local type to NDEF</a> given |record|, |ndef|,
-                |context|, and |recordsDepth|.
-              </li>
-            </ul>
-          </li>
-          <li>
-            If running <a>validate external type</a> on |record|'s
-            <a>recordType</a> returns true,
-            return <a>map external data to NDEF</a> given |record|, |ndef|,
-            |context|, and |recordsDepth|.
-          </li>
-          <li>
-            Otherwise, [= exception/throw =] a {{TypeError}} and abort
-            these steps.
           </li>
         </ol>
       </div>
@@ -2962,32 +2960,31 @@
             Let |language:string| be |record|'s <a>lang</a> if it [= map/exists =],
             or else to |documentLanguage|.
           </li>
-          <li>Switch on the type of |record|'s <a>data</a>:
-            <dl>
-              <dt>{{DOMString}}</dt>
-              <ol>
-                <li>
-                  If |record|'s <a>encoding</a> is neither undefined nor
-                  "`utf-8`", [= exception/throw =] a {{TypeError}} and abort
-                  these steps.
-                </li>
-                <li>
-                  Let |encoding label:string| be "`utf-8`".
-                </li>
-              </ol>
-              <dt>{{BufferSource}}</dt>
-              <ol>
-                <li>
-                  Let |encoding label:string| be |record|'s <a>encoding</a> if
-                  it [= map/exists =], or else "`utf-8`".
-                </li>
-                <li>
-                  If |encoding label| is not equal to "`utf-8`", "`utf-16`",
-                  "`utf-16le`" or "`utf-16be`" [= exception/throw =] a
-                  {{TypeError}}.
-                </li>
-              </ol>
-            </dl>
+          <li>
+            Let |encoding label:string| be "`utf-8`".
+          </li>
+          <li>
+            If the type of |record|'s <a>data</a> is {{DOMString}}:
+            <ol>
+              <li>
+                If |record|'s <a>encoding</a> is neither undefined nor
+                "`utf-8`", [= exception/throw =] a {{TypeError}}.
+              </li>
+            </ol>
+          </li>
+          <li>
+            Otherwise:
+            <ol>
+              <li>
+                If |record|'s <a>encoding</a> [= map/exists =], then set
+                |encoding label| to |record|'s <a>encoding</a>.
+              </li>
+              <li>
+                If |encoding label| is not equal to "`utf-8`", "`utf-16`",
+                "`utf-16le`" or "`utf-16be`", [= exception/throw =] a
+                {{TypeError}}.
+              </li>
+            </ol>
           </li>
           <li>
             Let |encoding name| be the [=encoding/name|name=]
@@ -3027,30 +3024,25 @@
                 Set position 1 (second <a>byte</a>) to position |languageLength|
                 of |data| to |language|.
               </li>
-              <li>Switch on the type of |record|'s <a>data</a>:
-                <dl>
-                  <dt>{{DOMString}}</dt>
-                  <ol>
-                    <li>
-                      Let |stream:byte stream| be the resulting
-                      <a data-cite="encoding#concept-stream">byte stream</a> of
-                      running <a>UTF-8 encode</a> on |record|'s <a>data</a>.
-                    </li>
-                    <li>
-                      <a data-cite="encoding#concept-stream-read">Read</a> bytes
-                      from |stream| into |data| (from position |languageLength| + 1)
-                      until <a data-cite="encoding#concept-stream-read">read</a>
-                      returns <a data-cite="encoding#end-of-stream">end-of-stream</a>.
-                    </li>
-                  </ol>
-                  <dt>{{BufferSource}}</dt>
-                  <ol>
-                    <li>
-                      Set bytes from |record|'s <a>data</a> into |data|
-                      (from position |languageLength| + 1) .
-                    </li>
-                    </ol>
-                </dl>
+              <li>
+                If the type of |record|'s <a>data</a> is {{DOMString}}:
+                <ol>
+                  <li>
+                    Let |stream:byte stream| be the resulting
+                    <a data-cite="encoding#concept-stream">byte stream</a> of
+                    running <a>UTF-8 encode</a> on |record|'s <a>data</a>.
+                  </li>
+                  <li>
+                    <a data-cite="encoding#concept-stream-read">Read</a> bytes
+                    from |stream| into |data| (from position |languageLength| + 1)
+                    until <a data-cite="encoding#concept-stream-read">read</a>
+                    returns <a data-cite="encoding#end-of-stream">end-of-stream</a>.
+                  </li>
+                </ol>
+              </li>
+              <li>
+                Otherwise, set bytes from |record|'s <a>data</a> into |data|
+                (from position |languageLength| + 1).
               </li>
             </ol>
           </li>
