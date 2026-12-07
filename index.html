@@ -2259,7 +2259,8 @@
       <li>
         Reject |tuple|'s promise with an {{"AbortError"}} and abort these steps.
         <p class=note>
-          Rejecting the promise will clear the <a>pending write tuple</a>.
+          Rejecting the promise will clear the <a>pending write tuple</a>
+          if it still holds that promise.
         </p>
       </li>
     </ol>
@@ -2282,7 +2283,8 @@
         Reject |tuple|'s promise with an {{"AbortError"}}
         and abort these steps.
         <p class=note>
-          Rejecting the promise will clear the <a>pending makeReadOnly tuple</a>.
+          Rejecting the promise will clear the <a>pending makeReadOnly tuple</a>
+          if it still holds that promise.
         </p>
       </li>
     </ol>
@@ -2417,8 +2419,9 @@
             [=promise/React=] to |p|:
             <ol>
               <li>
-                If |p| was settled (fulfilled or rejected), then clear the
-                <a>pending write tuple</a> if it exists.
+                If |p| was settled (fulfilled or rejected) and there is a
+                <a>pending write tuple</a> whose promise is |p|, then clear the
+                <a>pending write tuple</a>.
               </li>
             </ol>
           </li>
@@ -3537,8 +3540,8 @@
             <ol>
               <li>
                 If |p| was settled (fulfilled or rejected) and there is a
-                <a>pending makeReadOnly tuple</a> |tuple| whose promise is
-                |p|, then clear the <a>pending makeReadOnly tuple</a>.
+                <a>pending makeReadOnly tuple</a> whose promise is |p|, then clear the
+                <a>pending makeReadOnly tuple</a>.
               </li>
             </ol>
           </li>
