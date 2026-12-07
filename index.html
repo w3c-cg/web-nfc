@@ -2636,8 +2636,7 @@
               Let |ndef| be the result of running <a>create NDEF record</a>
               given |record:NDEFRecordInit|, |context|, and |recordsDepth| or
               make sure the underlying platform provides equivalent values to
-              |ndef|. If the algorithm throws an exception |e|, reject
-              |promise| with |e| and abort these steps.
+              |ndef|.
             </li>
             <li>
               Add |ndef| to |output|.
@@ -2645,9 +2644,7 @@
           </ol>
         </li>
         <li>
-          If running <a>check created records</a> given |output| and |context|
-          throw an |error: Error|, reject |promise| with |error| and abort these
-          steps.
+          <a>Check created records</a> given |output| and |context|.
         </li>
         <li>
           Return |output|.
@@ -2720,8 +2717,7 @@
           <li>
             Switching on |record|'s <a>recordType</a>, invoke the algorithm
             specified below with |record|, |ndef|, |context| and |recordsDepth|
-            and return the result. If an exception |e| is thrown, reject |promise|
-            with |e| and abort these steps.
+            and return the result.
             <dl>
               <dt>"`empty`"</dt>
               <ul>
@@ -2766,19 +2762,18 @@
             <ul>
               <li>
                 If |context| is `""` (i.e. |record| is not a payload to another
-                <a>NDEF record</a>), reject |promise| with a {{TypeError}} and
+                <a>NDEF record</a>), [= exception/throw =] a {{TypeError}} and
                 abort these steps.
               </li>
               <li>
                 If running the <a>validate local type</a> steps on |record|'s
-                <a>recordType</a> returns false, reject |promise| with a
+                <a>recordType</a> returns false, [= exception/throw =] a
                 {{TypeError}} and abort these steps.
               </li>
               <li>
                 Return the result of running
                 <a>map local type to NDEF</a> given |record|, |ndef|,
-                |context|, and |recordsDepth|. If that throws an exception |e|,
-                reject |promise| with |e| and abort these steps.
+                |context|, and |recordsDepth|.
               </li>
             </ul>
           </li>
@@ -2786,8 +2781,7 @@
             If running <a>validate external type</a> on |record|'s
             <a>recordType</a> returns true,
             return <a>map external data to NDEF</a> given |record|, |ndef|,
-            |context|, and |recordsDepth|. If that throws an exception |e|,
-            reject |promise| with |e| and abort these steps.
+            |context|, and |recordsDepth|.
           </li>
           <li>
             Otherwise, [= exception/throw =] a {{TypeError}} and abort
@@ -3937,12 +3931,10 @@
             If |messageEnd| is true,
             <ol>
               <li>
-                If <a>check parsed records</a> given |records| and |context|
-                throws an |error|, reject |promise| with |error| and abort these
-                steps.
+                <a>Check parsed records</a> given |records| and |context|.
               </li>
               <li>
-                Otherwise abort these sub-steps (terminate the loop).
+                Abort these sub-steps (terminate the loop).
               </li>
             </ol>
           </li>
