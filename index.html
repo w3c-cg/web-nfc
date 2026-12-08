@@ -1816,8 +1816,13 @@
         |bytes| to the result of running <a>UTF-8 encode</a> on it.
       </li>
       <li>
-        Otherwise, if |recordInit|'s {{NDEFRecordInit/data}} is a
-        {{BufferSource}}, set |bytes| to a copy of the bytes it holds.
+        Otherwise, if |recordType| is not "`empty`" and |recordInit|'s
+        {{NDEFRecordInit/data}} is a {{BufferSource}}, set |bytes| to a copy
+        of the bytes it holds.
+        <p class="note">
+          An "`empty`" record ignores any {{NDEFRecordInit/data}} it is
+          given, so its {{NDEFRecord/data}} is always null.
+        </p>
       </li>
       <li>
         Otherwise, if |recordType| is not "`empty`", set |bytes| to |ndef|'s
