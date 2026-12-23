@@ -4315,8 +4315,8 @@
   <aside class="note" data-link-for="NDEFRecord">
     <p>
       The Unicode standard defines multiple encodings like UTF-8, UTF-16 and UTF-32.
-      UTF-8 is the preferred encoding on the web, and it has the advantage
-      that it is endianness agnostic, as [=code points=] are represented in single bytes.
+      UTF-8 is the preferred encoding on the web. It encodes each Unicode
+      scalar value as one to four bytes and has no byte order ambiguity.
     </p>
     <p>
       The NDEF text records allow the text to be encoded as either UTF-8 or UTF-16.
@@ -4328,8 +4328,8 @@
       defined as big endian (BE) in [[[NFC-NDEF]]], which means that everything is read back with big endian byte ordering.
     </p>
     <p>
-      For UTF-16, byte order matters as it might differ between reading and writing
-      due to each [=code point=] spanning two bytes. For this reason UTF-16 encoded text
+      UTF-16 encodes each Unicode scalar value as one or two 16-bit code units.
+      Byte order matters within each code unit. For this reason UTF-16 encoded text
       usually contains a byte order mark (also known as BOM), which is written as
       `0xFEFF`. This means that if the byte order differs between host machine and
       NDEF, then the value will be read back as `0xFFFE`, indicating that the byte
@@ -4340,10 +4340,10 @@
       In the case that no byte order mark is present, UTF-16BE encoding should be assumed.
     </p>
     <p>
-      Using the <a data-cite="encoding#decoder">decoder</a> with `encoding` set to
-      `utf-16`, it will automatically detect whether bytes should be swapped in
-      case the byte order mark is present. `utf-16be` can be used to read as big
-      endian in case there is no byte order mark.
+      When using <a data-cite="encoding#interface-textdecoder">TextDecoder</a>,
+      the label `utf-16` selects UTF-16LE regardless of the byte order mark.
+      Use `utf-16le` for a little-endian byte order mark and `utf-16be` for
+      a big-endian byte order mark or when no byte order mark is present.
     </p>
     <p>
       Using the <a data-cite="encoding#encoder">encoder</a>, it is only possible
