@@ -1116,7 +1116,7 @@
 
           ndef.addEventListener("reading", event => {
             ndef.write(data, { signal: ctlr.signal }).then(resolve, reject);
-          }, { once: true });
+          }, { once: true, signal: ctlr.signal });
         });
       }
 
@@ -1124,10 +1124,9 @@
       try {
         // Let's wait for 5 seconds only.
         await write("Hello World", { timeout: 5_000 });
+        console.log("We wrote to a tag!");
       } catch(err) {
         console.error("Something went wrong", err);
-      } finally {
-        console.log("We wrote to a tag!");
       }
     </pre>
   </section>
@@ -1169,7 +1168,6 @@
       function read() {
         return new Promise((resolve, reject) => {
           const ctlr = new AbortController();
-          ctlr.signal.onabort = reject;
           ndef.addEventListener("reading", event => {
             ctlr.abort();
             resolve(event);
