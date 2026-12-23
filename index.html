@@ -1221,7 +1221,7 @@
 
                 const img = document.createElement("img");
                 img.src = URL.createObjectURL(blob);
-                img.onload = () => window.URL.revokeObjectURL(this.src);
+                img.onload = () => window.URL.revokeObjectURL(img.src);
 
                 document.body.appendChild(img);
               }
@@ -1430,12 +1430,14 @@
       await ndef.scan();
       ndef.onreading = (event) => {
         const externalRecord = event.message.records.find(
-          record => record.type == "example.com:smart-poster"
+          record => record.recordType == "example.com:smart-poster"
         );
+        const records = externalRecord?.toRecords();
+        if (!records) return;
 
         let action, text;
 
-        for (const record of externalRecord.toRecords()) {
+        for (const record of records) {
           if (record.recordType == "text") {
             const decoder = new TextDecoder(record.encoding);
             text = decoder.decode(record.data);
