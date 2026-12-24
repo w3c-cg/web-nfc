@@ -3012,11 +3012,12 @@
       </p>
       <ol class=algorithm id="validate-external-type">
         <li>
-          Let |domain| and |type| be the result of running [=split external type=], or
-          return false if failure.
+          Let |domain| and |type| be the result of running [=split external type=]
+          with |input|, or return false on failure.
         </li>
         <li>
-          If |domain| is not a [=valid domain string=], return false.
+          If |domain| is not a [=valid domain string=] or |type| is the empty
+          string, return false.
         </li>
         <li>
           If |type| contains [=code points=] that are not
