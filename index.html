@@ -3353,13 +3353,13 @@
           </li>
           -->
           <li>
-            Set |arrayBuffer| to |record|'s <a>data</a>.
+            Let |data:byte sequence| be the result of running
+            [=get a copy of the bytes held by the buffer source=] on
+            |record|'s <a>data</a>.
           </li>
           <li>
-            Set |length:unsigned long| to |arrayBuffer|.[[\ArrayBufferByteLength]].
-          </li>
-          <li>
-            Set |data:byte sequence| to |arrayBuffer|.[[\ArrayBufferData]].
+            Let |length:unsigned long| be the [=byte sequence/length=]
+            of |data|.
           </li>
           <li>
             Set the |ndef|'s <a>TNF field</a> to `2` (<a>MIME type</a>).
@@ -3436,13 +3436,13 @@
             If the type of a |record|'s <a>data</a> is {{BufferSource}},
             <ol>
               <li>
-                Set |arrayBuffer| to |record|'s <a>data</a>.
+                Let |data:byte sequence| be the result of running
+                [=get a copy of the bytes held by the buffer source=] on
+                |record|'s <a>data</a>.
               </li>
               <li>
-                Set |length:unsigned long| to |arrayBuffer|.[[\ArrayBufferByteLength]].
-              </li>
-              <li>
-                Set |data:byte sequence| to |arrayBuffer|.[[\ArrayBufferData]].
+                Let |length:unsigned long| be the [=byte sequence/length=]
+                of |data|.
               </li>
               <li>
                 Set the |ndef|'s <a>PAYLOAD LENGTH field</a> to |length|.
@@ -3519,13 +3519,13 @@
             If the type of a |record|'s <a>data</a> is {{BufferSource}},
             <ol>
               <li>
-                Set |arrayBuffer| to |record|'s <a>data</a>.
+                Let |data:byte sequence| be the result of running
+                [=get a copy of the bytes held by the buffer source=] on
+                |record|'s <a>data</a>.
               </li>
               <li>
-                Set |length:unsigned long| to |arrayBuffer|.[[\ArrayBufferByteLength]].
-              </li>
-              <li>
-                Set |data:byte sequence| to |arrayBuffer|.[[\ArrayBufferData]].
+                Let |length:unsigned long| be the [=byte sequence/length=]
+                of |data|.
               </li>
               <li>
                 Set the |ndef|'s <a>PAYLOAD LENGTH field</a> to |length|.
