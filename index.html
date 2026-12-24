@@ -3620,10 +3620,8 @@
             {{SyntaxError}}.
           </li>
           <li>
-            Set |arrayBuffer| to |record|'s <a>data</a>.
-          </li>
-          <li>
-            Set |data:byte sequence| to |arrayBuffer|.[[\ArrayBufferData]].
+            Let |data:byte sequence| be the result of running
+            <a>UTF-8 encode</a> on |record|'s <a>data</a>.
           </li>
           <li>
             Set |ndef|'s <a>TNF field</a> to `3` ([=absolute-URL record=]).
