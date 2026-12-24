@@ -3337,14 +3337,16 @@
             {{BufferSource}}, [= exception/throw =] a {{TypeError}}.
           </li>
           <li>
-            Let |mimeType| be the <a>MIME type</a>
-            returned by running <a>parse a MIME type</a> on
-            |record|'s <a>mediaType</a>.
+            Let |mimeType| be failure.
           </li>
           <li>
-            If |mimeType| is failure, let |mimeTypeRecord| be a new
-            <a>MIME type record</a> whose type is "`application`", and
-            subtype is "`octet-stream`".
+            If |record|'s {{NDEFRecordInit/mediaType}} [= map/exists =],
+            set |mimeType| to the result of running <a>parse a MIME type</a>
+            on |record|'s {{NDEFRecordInit/mediaType}}.
+          </li>
+          <li>
+            If |mimeType| is failure, set |mimeType| to the result of running
+            <a>parse a MIME type</a> on "`application/octet-stream`".
           </li>
           <!--
           <li>
