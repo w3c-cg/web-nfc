@@ -4074,12 +4074,12 @@
             (<a>TYPE field</a>) bytes, or else let |type| be the empty string.
           </li>
           <li>
-            If |idLength| > 0, let |ndef|'s |id:string| be result of
-            running <a>UTF-8 decode</a> on the next |idLength| (<a>ID field</a>)
-            bytes, or else let |ndef|'s |id| be the empty string.
+            If |hasIdLength| is false, let |ndef|'s |id| be null.
+            Otherwise, let |ndef|'s |id| be the result of running
+            <a>UTF-8 decode</a> on the next |idLength| (<a>ID field</a>) bytes.
           </li>
           <li>
-            Let |ndef|'s |payload| be the <a>byte sequence</a> of the last
+            Let |ndef|'s |payload| be the <a>byte sequence</a> of the next
             |payloadLength| (<a>PAYLOAD field</a>) bytes, which may be `0` bytes.
           </li>
           <li>
@@ -4149,7 +4149,7 @@
     |record:NDEFRecord|, run these steps:
     <ol class=algorithm data-link-for="NDEFRecord">
       <li>
-        Set |record|'s <a>id</a> to |ndef|'s |id:string|.
+        Set |record|'s <a>id</a> to |ndef|'s |id|.
       </li>
       <li>
         Set |record|'s <a>lang</a> to null.
