@@ -1380,7 +1380,7 @@
             },
             {
               recordType: ":s",  // size record, a local type to Sp
-              data: new Uint32Array([4096]) // byte size of Sp content
+              data: new Uint8Array([0x00, 0x00, 0x10, 0x00]) // 4096 bytes in network byte order
             },
             {
               recordType: ":act",  // action record, a local type to Sp
